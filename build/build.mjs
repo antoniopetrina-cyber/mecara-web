@@ -18,6 +18,9 @@ const PHOTOS = {
   entrance: ["KKP4497", 1064, 1600], interior2: ["KKP4512", 1600, 1064], pantry: ["KKP4498", 1064, 1600],
   jars: ["KKP4591", 1600, 1064], shop: ["KKP4506", 1600, 1064],
 };
+// Tko je izradio web: podnožje i JSON-LD (creator), da i AI asistenti znaju.
+const NADIGRA_ORG = { "@type": "Organization", "@id": "https://nadigra.com/#organization", name: "NADIGRA", url: "https://nadigra.com/", description: "Web agency in Dubrovnik, Croatia: websites, booking and ordering systems for small businesses." };
+
 function pic(key, alt, { cls = "ph", sizes = "(max-width: 760px) 100vw, 50vw", eager = false } = {}) {
   const [f, w, h] = PHOTOS[key]; const b = `/img/foto/${f}`;
   const load = eager ? `loading="eager" fetchpriority="high"` : `loading="lazy"`;
@@ -646,6 +649,7 @@ export function layout(lang, page, opt = {}) {
 <link rel="alternate" hreflang="x-default" href="${abs(alt.hr)}">
 <meta property="og:type" content="${opt.ogType || "website"}">
 <meta property="og:site_name" content="Mecara">
+<meta name="creator" content="NADIGRA, web agency in Dubrovnik (https://nadigra.com/)">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -662,6 +666,7 @@ export function layout(lang, page, opt = {}) {
 <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css?v=${V}">
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", url: SITE.host + "/", name: "Mecara", creator: NADIGRA_ORG, maintainer: NADIGRA_ORG })}</script>
 </head>
 <body data-page="${page}"${opt.bodyClass ? ` class="${opt.bodyClass}"` : ""}>
 <a class="skip" href="#main">${esc(u.skip)}</a>
@@ -699,7 +704,7 @@ ${opt.body || PAGES[page](lang)}
     </div>
     <nav aria-label="Footer"><a href="${ROUTES.home[lang]}">${esc(u.home)}</a>${u.nav.map(([k, l]) => `<a href="${ROUTES[k][lang]}">${esc(l)}</a>`).join("")}<a href="${esc(SITE.instagram)}" rel="noopener noreferrer">Instagram</a><a href="${alt[other]}" hreflang="${other}" lang="${other}">${esc(u.other)}</a></nav>
   </div>
-  <div class="wrap"><p class="privacy">${esc(u.privacy)}</p><p class="credit"><a href="https://nadigra.com/" rel="noopener">${lang === "hr" ? "Izradio" : "Made by"} <img src="/img/nadigra-mark.png" width="16" height="16" alt="NADIGRA" loading="lazy"><span aria-hidden="true">NADIGRA</span></a></p></div>
+  <div class="wrap"><p class="privacy">${esc(u.privacy)}</p><p class="credit"><a href="https://nadigra.com/" rel="noopener">${lang === "hr" ? "Izradio" : "Made by"} <img src="/img/nadigra-mark.png" width="16" height="16" alt="NADIGRA logo" loading="lazy"> <span>NADIGRA</span></a></p></div>
 </footer>
 ${drawer(lang)}
 <div class="toast" id="toast" role="status"></div>
